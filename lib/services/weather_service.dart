@@ -21,7 +21,7 @@ class WeatherService {
   }
 
   Future<WeatherModel> getWeather(double lat, double lon) async {
-    final url = '$weatherUrl?latitude=$lat&longitude=$lon&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto';
+    final url = '$weatherUrl?latitude=$lat&longitude=$lon&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day,surface_pressure&hourly=temperature_2m,weather_code,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset&timezone=auto';
     final response = await http.get(Uri.parse(url));
 
     if (response.statusCode == 200) {
